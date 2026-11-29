@@ -13,48 +13,6 @@
     ],
     "minimum-stability": "stable",
     "prefer-stable": true,
-    "repositories": [
-        {
-            "type": "vcs",
-            "url": "https://github.com/msstc4php/vo-base"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/msstc4php/vo-base-doctrine"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/msstc4php/vo-gs1"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/msstc4php/vo-identifiers"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/msstc4php/vo-documents"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/msstc4php/vo-finance"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/msstc4php/vo-gs1-doctrine"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/msstc4php/vo-identifiers-doctrine"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/msstc4php/vo-documents-doctrine"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/msstc4php/vo-finance-doctrine"
-        }
-    ],
     "require": {
         "php": ">=8.4",
         "msstc4php/vo-base": "^1.4",
