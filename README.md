@@ -10,22 +10,11 @@ Doctrine ORM and ODM types as well, together with those of any installed domain 
 
 ## Install
 
-Neither package is on Packagist yet:
-
-```json
-{
-    "repositories": [
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-base" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-base-bundle" }
-    ],
-    "require": {
-        "msstc4php/vo-base-bundle": "^1.3"
-    }
-}
+```bash
+composer require msstc4php/vo-base-bundle:^2.2
 ```
 
-Doctrine is **not** required. If you want the field types, also add
-`{ "type": "vcs", "url": "https://github.com/msstc4php/vo-base-doctrine" }` to `repositories` and
+Doctrine is **not** required. If you want the field types, also
 require `msstc4php/vo-base-doctrine:^1.0`; the bundle picks it up on its own.
 
 ## Enable the bundle
@@ -69,23 +58,11 @@ these packages that is installed:
 | `msstc4php/vo-documents-doctrine` | `vod_*` |
 | `msstc4php/vo-finance-doctrine` | `fin_*` |
 
-The bundle only suggests them: install the ones you need, and nothing else is needed. None of them is on Packagist,
-and Composer reads repositories from your root `composer.json` only, so each `vo-X-doctrine` needs its own repository
-and the one of `vo-X`; vo-identifiers also needs vo-gs1. For example, for the GS1 and identifier types:
+The bundle only suggests them: install the ones you need, and nothing else is needed.
+For example, for the GS1 and identifier types:
 
-```json
-{
-    "repositories": [
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-gs1" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-gs1-doctrine" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-identifiers" },
-        { "type": "vcs", "url": "https://github.com/msstc4php/vo-identifiers-doctrine" }
-    ],
-    "require": {
-        "msstc4php/vo-gs1-doctrine": "^1.0",
-        "msstc4php/vo-identifiers-doctrine": "^1.0"
-    }
-}
+```bash
+composer require msstc4php/vo-gs1-doctrine:^1.0 msstc4php/vo-identifiers-doctrine:^1.0
 ```
 
 A package that is not installed adds nothing and is no error. The map is prepended, so a type of the same name in your
