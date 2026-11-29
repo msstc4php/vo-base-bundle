@@ -119,7 +119,7 @@ class Msstc4phpVoBaseBundle extends AbstractBundle
         $alias = $this->getContainerExtension()?->getAlias() ?? '';
 
         // Every block counts: when@env and config/packages/<env>/ arrive as separate ones, the later winning.
-        $config = \array_merge(...$container->getExtensionConfig($alias));
+        $config = $this->mergedConfig($container->getExtensionConfig($alias));
         $domain = $this->requestedFlag($config, 'domain_types') !== false;
 
         $this->prependTypes(
@@ -318,6 +318,25 @@ class Msstc4phpVoBaseBundle extends AbstractBundle
         $types = $registrar::types();
 
         return $types;
+    }
+
+    /**
+     * Symfony 8.2 widened getExtensionConfig() to list<mixed>; blocks are arrays in practice.
+     *
+     * @param array<array-key, mixed> $blocks
+     *
+     * @return array<array-key, mixed>
+     */
+    private function mergedConfig(array $blocks): array
+    {
+        $config = [];
+        foreach ($blocks as $block) {
+            if (\is_array($block)) {
+                $config = \array_merge($config, $block);
+            }
+        }
+
+        return $config;
     }
 
     /**
