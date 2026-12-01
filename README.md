@@ -57,6 +57,7 @@ these packages that is installed:
 | `msstc4php/vo-identifiers-doctrine` | `id_*` |
 | `msstc4php/vo-documents-doctrine` | `vod_*` |
 | `msstc4php/vo-finance-doctrine` | `fin_*` |
+| `msstc4php/vo-organisations-doctrine` | `org_*` |
 
 The bundle only suggests them: install the ones you need, and nothing else is needed.
 For example, for the GS1 and identifier types:
@@ -70,10 +71,10 @@ own `doctrine.dbal.types` or `doctrine_mongodb.types` still wins. Between the pa
 prefixes); if it were, the vo-base-doctrine type and then the earlier package in the table would keep it.
 
 Every listed DBAL type is created on the first connection of each PHP process (DoctrineBundle registers the whole map;
-ODM stores only class names). The four packages together add about 300 types: measured on PHP 8.4 CLI, that is about
-5 ms and 1.6 MB more per process than the 40 vo-base-doctrine types alone (6 ms against 1 ms with opcache). If you
-use only a few domain types, `domain_types: false` keeps only the vo-base-doctrine types and you map those few
-yourself.
+ODM stores only class names). The gs1, identifiers, documents and finance packages together add about 300 types (the
+organisations package 22 more): measured on PHP 8.4 CLI, those 300 cost about 5 ms and 1.6 MB more per process than the
+40 vo-base-doctrine types alone (6 ms against 1 ms with opcache). If you use only a few domain types, `domain_types:
+false` keeps only the vo-base-doctrine types and you map those few yourself.
 
 ## Validating raw input
 
