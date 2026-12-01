@@ -14,6 +14,7 @@ use MSSTC4PHP\ValueObject\Doctrine\Orm\EmailAddressType;
 use MSSTC4PHP\ValueObject\Gs1\Doctrine\Orm\GtinType;
 use MSSTC4PHP\ValueObject\Gs1\Key\Gtin;
 use MSSTC4PHP\ValueObject\Identity\EmailAddress;
+use MSSTC4PHP\ValueObject\Organisations\Doctrine\Orm\EuVatNumberType;
 use Override;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\RequiresMethod;
@@ -93,6 +94,17 @@ final class OrmKernelTest extends TestCase
         $kernel->shutdown();
     }
 
+    #[RequiresMethod(EuVatNumberType::class, 'convertToPHPValue')]
+    public function testOrganisationTypesAreRegisteredToo(): void
+    {
+        $kernel = new IntegrationKernel([new DoctrineBundle()], ['doctrine' => self::DBAL_CONFIG], 'orm-organisations');
+        $kernel->boot();
+
+        self::assertInstanceOf(EuVatNumberType::class, Type::getType(EuVatNumberType::NAME));
+
+        $kernel->shutdown();
+    }
+
     public function testDomainTypesSwitchedOffKeepTheBaseTypes(): void
     {
         $kernel = new IntegrationKernel(
@@ -106,6 +118,7 @@ final class OrmKernelTest extends TestCase
         self::assertIsArray($registered);
         self::assertArrayHasKey(EmailAddressType::NAME, $registered);
         self::assertArrayNotHasKey('gs1_gtin', $registered);
+        self::assertArrayNotHasKey('org_eu_vat_number', $registered);
 
         $kernel->shutdown();
     }

@@ -11,6 +11,7 @@ use MSSTC4PHP\ValueObject\Bundle\Test\Integration\Kernel\IntegrationKernel;
 use MSSTC4PHP\ValueObject\Doctrine\Odm\EmailAddressType;
 use MSSTC4PHP\ValueObject\Gs1\Doctrine\Odm\GtinType;
 use MSSTC4PHP\ValueObject\Identity\EmailAddress;
+use MSSTC4PHP\ValueObject\Organisations\Doctrine\Odm\EuVatNumberType;
 use Override;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\RequiresMethod;
@@ -93,6 +94,21 @@ final class OdmKernelTest extends TestCase
             Type::overrideType(GtinType::NAME, GtinType::class);
             $kernel->shutdown();
         }
+    }
+
+    #[RequiresMethod(EuVatNumberType::class, 'convertToPHPValue')]
+    public function testOrganisationTypesAreRegisteredToo(): void
+    {
+        $kernel = new IntegrationKernel(
+            [new DoctrineMongoDBBundle()],
+            ['doctrine_mongodb' => self::ODM_CONFIG],
+            'odm-organisations',
+        );
+        $kernel->boot();
+
+        self::assertInstanceOf(EuVatNumberType::class, Type::getType(EuVatNumberType::NAME));
+
+        $kernel->shutdown();
     }
 
     public function testRegisteredTypeBelongsToTheOdmBranch(): void

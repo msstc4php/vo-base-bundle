@@ -16,6 +16,8 @@ use MSSTC4PHP\ValueObject\Gs1\Doctrine\Odm\TypeRegistrar as Gs1OdmRegistrar;
 use MSSTC4PHP\ValueObject\Gs1\Doctrine\Orm\TypeRegistrar as Gs1OrmRegistrar;
 use MSSTC4PHP\ValueObject\Identifiers\Doctrine\Odm\TypeRegistrar as IdentifiersOdmRegistrar;
 use MSSTC4PHP\ValueObject\Identifiers\Doctrine\Orm\TypeRegistrar as IdentifiersOrmRegistrar;
+use MSSTC4PHP\ValueObject\Organisations\Doctrine\Odm\TypeRegistrar as OrganisationsOdmRegistrar;
+use MSSTC4PHP\ValueObject\Organisations\Doctrine\Orm\TypeRegistrar as OrganisationsOrmRegistrar;
 use MSSTC4PHP\ValueObject\Payload\PayloadCodec;
 use MSSTC4PHP\ValueObject\Payload\ProvidesCodecs;
 use Override;
@@ -41,8 +43,9 @@ use Symfony\Component\Validator\Constraint;
  * at all, and tie the two release cycles together.
  *
  * The domain Doctrine packages (vo-gs1-doctrine, vo-identifiers-doctrine,
- * vo-documents-doctrine, vo-finance-doctrine) are suggested the same way and
- * pass the same gate, each on its own: whichever are installed join the map.
+ * vo-documents-doctrine, vo-finance-doctrine, vo-organisations-doctrine) are
+ * suggested the same way and pass the same gate, each on its own: whichever
+ * are installed join the map.
  *
  * Not final: a bundle is a framework extension point, and overriding the
  * availability lookups is how the "package not installed" paths get exercised
@@ -75,6 +78,7 @@ class Msstc4phpVoBaseBundle extends AbstractBundle
         IdentifiersOrmRegistrar::class,
         DocumentsOrmRegistrar::class,
         FinancialOrmRegistrar::class,
+        OrganisationsOrmRegistrar::class,
     ];
 
     /** @var list<string> */
@@ -83,6 +87,7 @@ class Msstc4phpVoBaseBundle extends AbstractBundle
         IdentifiersOdmRegistrar::class,
         DocumentsOdmRegistrar::class,
         FinancialOdmRegistrar::class,
+        OrganisationsOdmRegistrar::class,
     ];
 
     #[Override]
@@ -97,7 +102,7 @@ class Msstc4phpVoBaseBundle extends AbstractBundle
                     ->info('Register the ODM types. Null auto-detects; true fails if msstc4php/vo-base-doctrine or the doctrine_mongodb extension is missing.')
                 ->end()
                 ->booleanNode('domain_types')->defaultTrue()
-                    ->info('Add the types of the installed domain Doctrine packages (vo-gs1-doctrine, vo-identifiers-doctrine, vo-documents-doctrine, vo-finance-doctrine) to the orm and odm maps. False keeps only the vo-base-doctrine types.')
+                    ->info('Add the types of the installed domain Doctrine packages (vo-gs1-doctrine, vo-identifiers-doctrine, vo-documents-doctrine, vo-finance-doctrine, vo-organisations-doctrine) to the orm and odm maps. False keeps only the vo-base-doctrine types.')
                 ->end()
                 ->booleanNode('validator')->defaultNull()
                     ->info('Register the ValidValueObject constraint validator. Null auto-detects.')

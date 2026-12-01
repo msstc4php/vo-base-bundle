@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.0 - 2026-12-01
+
+**Added:** `msstc4php/vo-organisations-doctrine` joins the domain Doctrine packages the bundle registers (type names
+`org_*`), suggested and switched off by `domain_types: false` like the other four.
+
 ## 2.2.0 - 2026-11-24
 
 **Added:** the Doctrine types of the domain packages. When the bundle registers the DBAL or ODM types, it also prepends

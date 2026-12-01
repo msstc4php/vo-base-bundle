@@ -33,6 +33,8 @@ use MSSTC4PHP\ValueObject\Gs1\Doctrine\Odm\TypeRegistrar as Gs1OdmRegistrar;
 use MSSTC4PHP\ValueObject\Gs1\Doctrine\Orm\TypeRegistrar as Gs1OrmRegistrar;
 use MSSTC4PHP\ValueObject\Identifiers\Doctrine\Odm\TypeRegistrar as IdentifiersOdmRegistrar;
 use MSSTC4PHP\ValueObject\Identifiers\Doctrine\Orm\TypeRegistrar as IdentifiersOrmRegistrar;
+use MSSTC4PHP\ValueObject\Organisations\Doctrine\Odm\TypeRegistrar as OrganisationsOdmRegistrar;
+use MSSTC4PHP\ValueObject\Organisations\Doctrine\Orm\TypeRegistrar as OrganisationsOrmRegistrar;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use stdClass;
@@ -47,6 +49,7 @@ final class Msstc4phpVoBaseBundleTest extends TestCase
         IdentifiersOrmRegistrar::class,
         DocumentsOrmRegistrar::class,
         FinancialOrmRegistrar::class,
+        OrganisationsOrmRegistrar::class,
     ];
 
     private const array DOMAIN_ODM_REGISTRARS = [
@@ -54,6 +57,7 @@ final class Msstc4phpVoBaseBundleTest extends TestCase
         IdentifiersOdmRegistrar::class,
         DocumentsOdmRegistrar::class,
         FinancialOdmRegistrar::class,
+        OrganisationsOdmRegistrar::class,
     ];
 
     public function testExtensionAliasIsDerivedFromTheBundleName(): void
