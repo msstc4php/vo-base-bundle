@@ -61,14 +61,14 @@ final class ValueObjectNormalizerTest extends TestCase
         self::assertTrue($range->equals($this->serializer->deserialize($json, DateRange::class, 'json')));
     }
 
-    public function testInvalidInputIsAUserFacingDenormalizationError(): void
+    public function testInvalidInputIsADenormalizationErrorWhoseMessageStaysOffTheClient(): void
     {
         try {
             $this->normalizer->denormalize('not an email', EmailAddress::class, 'json', ['deserialization_path' => 'contact.email']);
             self::fail('Expected an exception.');
         } catch (NotNormalizableValueException $exception) {
             self::assertSame('contact.email', $exception->getPath());
-            self::assertTrue($exception->canUseMessageForUser());
+            self::assertFalse($exception->canUseMessageForUser());
             self::assertSame(['string'], $exception->getExpectedTypes());
             self::assertSame('string', $exception->getCurrentType());
         }

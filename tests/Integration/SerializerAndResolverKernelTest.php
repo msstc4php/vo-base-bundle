@@ -88,7 +88,7 @@ final class SerializerAndResolverKernelTest extends TestCase
 
         self::assertSame('email', $violation->getPropertyPath());
         self::assertSame('This value should be of type string.', $violation->getMessage());
-        self::assertSame('Value "not an email" is not a valid e-mail address.', $violation->getParameters()['hint'] ?? null);
+        self::assertArrayNotHasKey('hint', $violation->getParameters());
     }
 
     public function testAWrongTypeNamesNoInternalClass(): void

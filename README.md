@@ -105,8 +105,8 @@ public function signUp(#[MapRequestPayload] SignUp $input): Response
 ```
 
 `{"email": "not an email"}` becomes a 422 for the property path `email` with Symfony's generic text ("This value
-should be of type string.") and the value object's message in the violation's `hint` parameter; no internal class
-name reaches the client. Values go out in
+should be of type string."). Neither the value object's message (the core's messages quote part of the input) nor an
+internal class name reaches the client; the message stays on the exception for your logs. Values go out in
 their storage form: strings, numbers, and `{"min": 1, "max": 5}`-style objects for `IntRange`, `GeoCoordinates` and
 `DateRange` (with microseconds and offset, unlike `jsonSerialize()`; input must carry an offset). `BoundedString` is
 never built from input (a `BoundedString` property is a 422): its payload carries the length limits, so the client
