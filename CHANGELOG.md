@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.1 - 2026-12-01
+
+**Security:** a value object's exception message no longer reaches API clients. `ValueObjectNormalizer` marked it
+for the user, so `#[MapRequestPayload]` put it into the 422 violation's `hint` parameter, and the messages of the
+vo-base core quote part of the rejected input (for example the e-mail address). The 422 keeps the property path and
+Symfony's generic text; the message stays on the exception (`previous`) for logs.
+
 ## 2.3.0 - 2026-12-01
 
 **Added:** `msstc4php/vo-organisations-doctrine` joins the domain Doctrine packages the bundle registers (type names

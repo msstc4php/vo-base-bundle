@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace MSSTC4PHP\ValueObject\Bundle\Framework\Serializer;
 
 use MSSTC4PHP\ValueObject\Contract\ValueObject;
-use MSSTC4PHP\ValueObject\Exception\InvalidPayloadException;
 use MSSTC4PHP\ValueObject\Exception\InvalidValueObjectException;
 use MSSTC4PHP\ValueObject\Payload\ValueObjectMapper;
 use Override;
@@ -21,7 +20,8 @@ use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
  *
  * The expected type it reports is the JSON type (string, int, float, array), never the class: Symfony builds the
  * violation text from it ("This value should be of type string."), so a class name would reach API clients. The
- * value object's own message travels as the violation's "hint" parameter.
+ * value object's own message is never marked for the user: messages of the core quote part of the input, and a
+ * marked message would reach the client as the violation's "hint" parameter.
  *
  * Classes the mapper marks trusted-source only (BoundedString) are claimed on input and always refused: declining
  * them would hand them to ObjectNormalizer, which would build one through its constructor with limits the client
@@ -74,9 +74,7 @@ final readonly class ValueObjectNormalizer implements NormalizerInterface, Denor
         try {
             return $this->mapper->fromUntrustedPayload($type, $data);
         } catch (InvalidValueObjectException $exception) {
-            $messageNamesNoClass = !$exception instanceof InvalidPayloadException;
-
-            throw NotNormalizableValueException::createForUnexpectedDataType($exception->getMessage(), $data, [$this->mapper->payloadType($type)], $path, $messageNamesNoClass, 0, $exception);
+            throw NotNormalizableValueException::createForUnexpectedDataType($exception->getMessage(), $data, [$this->mapper->payloadType($type)], $path, false, 0, $exception);
         }
     }
 
