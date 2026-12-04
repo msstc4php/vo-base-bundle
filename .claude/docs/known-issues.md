@@ -112,3 +112,29 @@ that, below DoctrineBundle's `EntityValueResolver` (110), which ignores non-enti
 `--prefer-lowest` copy reuses a container compiled against other vendor versions and fails with
 signature errors (e.g. `ConnectionFactory::createConnection(): Argument #3 ... array given`). Delete
 that directory when switching dependency sets locally; CI runners start clean.
+
+## Serializer `$context` type differs between Symfony 7.4 and 8.x
+
+`NormalizerInterface::normalize()`/`supportsNormalization()` type `$context` as `array` on 7.4 and
+`array<string, mixed>` on 8.x. Declaring `@param array<string, mixed> $context` fails PHPStan's contravariance check on
+7.4 (CI's "PHPStan against this Symfony version" step); leave the `@param` out so the installed interface's type is
+inherited.
+
+## Integration kernel cache is shared across checkouts
+
+`IntegrationKernel` caches in `sys_get_temp_dir()/vo-base-bundle-kernel/<id>`, not inside the checkout. Running the
+suite from another copy with a different Symfony version (e.g. a 7.4 check in `$TMPDIR`) leaves a container that
+crashes this checkout's run ("Premature end of PHP process" in `OdmKernelTest`). Since 1.3.0 / 2.2.0 (2026-11-24 UTC)
+the directory is keyed by a hash of the checkout path, so main and the 2.x worktree no longer collide; a stale
+directory from an older checkout can still be removed with `rm -rf`.
+
+- Since 7c50bf3 (2026-11-21 UTC, owner's decision) no constraint message quotes the value: `ValidValueObject` defaults to "The value is not a valid {{ type }}." and every `Assert*` to "The value is not a valid ...". `{{ value }}` is still set as a parameter. The Serializer `hint` parameter still carries the vo-base exception message, which quotes an excerpt for most types (not `Iban`, not `CreditCardNumber`).
+
+- 2026-11-21 UTC: changing a public property default (`ValidValueObject::$message`) is a Roave BC break
+  (PropertyDefaultValueChanged) and fails the shared workflow's `bc-check` on `main`. The new default
+  `'The value is not a valid {{ type }}.'` lives on branch `2.x` (7c50bf3, for 2.0.0); `main` keeps the
+  1.x default and only the `Assert*` messages (constructor arguments, not seen by Roave) changed. CI runs
+  on push to `main` only; on `2.x` start it with workflow_dispatch — the BC check skips itself there.
+  Every later fix on `main` must also be merged into `2.x`.
+
+- **Symfony 8.2 `getExtensionConfig()` returns `list<mixed>`** (was `array<array<string, mixed>>` up to 8.1). `array_merge(...$blocks)` then fails PHPStan only in the `Symfony 8.*` CI cell. `prependExtension()` merges through `mergedConfig()`, which skips non-array blocks (2026-11-29 UTC, 6886807).

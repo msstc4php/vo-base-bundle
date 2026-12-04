@@ -8,6 +8,7 @@ One line in `bundles.php`. Extension alias: `msstc4php_vo_base`.
 msstc4php_vo_base:
     orm: ~        # null auto-detects; false suppresses; true demands
     odm: ~
+    domain_types: true  # adds the installed vo-{gs1,identifiers,documents,finance}-doctrine types (since 1.3.0 / 2.2.0)
     validator: ~
     serializer: ~
     value_resolver: ~  # its dependency (symfony/http-kernel) is required, so null means on
@@ -29,6 +30,31 @@ ahead of `JsonSerializableNormalizer`), `ValueObjectValueResolver` (`controller.
 group is on), which receives every service tagged `msstc4php_vo_base.payload_codec`
 (`Msstc4phpVoBaseBundle::PAYLOAD_CODEC_TAG`); any `PayloadCodec` service is autoconfigured with it, so an
 application's own composite value objects work in the Serializer without wiring.
+
+Domain Doctrine types (1.3.0 / 2.2.0): `withDomainTypes()` adds `Gs1|Identifiers|Documents|Financial\Doctrine\{Orm,Odm}\TypeRegistrar::types()`
+to the vo-base-doctrine map, each behind the same `class_exists(registrar) && class_exists(base Type)` gate, only when
+the vo-base-doctrine map exists (the domain packages require it). One prepended block per extension; on a clash `+=`
+keeps vo-base-doctrine, then the earlier registrar (there are none: prefixes `vo_`, `gs1_`, `id_`, `vod_`, `fin_`).
+`domain_types` is read raw in `prependExtension()` like `orm`/`odm` (literal bool only). The app's own
+`doctrine.dbal.types` / `doctrine_mongodb.types` entry of the same name wins (later config block), proven in
+`OrmKernelTest`/`OdmKernelTest`. Tests fake an absent package by overriding `domainOrmRegistrars()` /
+`domainOdmRegistrars()` with a non-existent FQCN (`BundleWithoutDomainPackages`).
+
+Review fixes (2026-11-24 UTC): prependTypes() takes a closure and builds the map only when the flag is not `false` and
+the extension exists (or `true` demands it, for the error reason): reading a map autoloads every type class. The base
+types are seams too (`ormBase()`/`odmBase()`, `@internal` like all protected Doctrine seams);
+`BundleWithOnlyOneDoctrineStack` proves each branch is gated by its own base. Cost of `domain_types: true` measured
+2026-11-24 UTC on PHP 8.4.17 CLI (median of 15, `Type::addType` like DoctrineBundle's ConnectionFactory): 40 base types
+1.4 ms / 0.36 MB, all 341 types 7.4 ms / 1.97 MB without opcache; 1.0 ms vs 6.0 ms with opcache file cache.
+CI (main): `lowest-without-domain-packages` job in checks.yml (not a template file: verify-standard only requires the
+`uses:` line) removes the four bridges and runs `--prefer-lowest`; simulated locally with local-git VCS repos: vo-base
+1.1.0, vo-base-doctrine 1.1.0, 111 tests OK, 6 skipped. IntegrationKernel cache is now
+`sys_get_temp_dir()/vo-base-bundle-kernel/<xxh3(project dir)>/<id>`, so main and the 2.x worktree no longer share
+compiled containers (supersedes the "delete the directory" advice in known-issues.md).
+
+ODM test gotcha: `Doctrine\ODM\MongoDB\Types\Type::overrideType()` does not drop the instance cache of `getType()`,
+so within one PHPUnit process an override is visible only in `Type::getTypesMap()`; the override test restores the
+package type afterwards.
 
 The bundle never calls `TypeRegistrar::registerAll()`. Static registration
 remains the route for bare Doctrine; mixing both in one process is unnecessary
