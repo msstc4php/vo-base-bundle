@@ -138,3 +138,10 @@ directory from an older checkout can still be removed with `rm -rf`.
   Every later fix on `main` must also be merged into `2.x`.
 
 - **Symfony 8.2 `getExtensionConfig()` returns `list<mixed>`** (was `array<array<string, mixed>>` up to 8.1). `array_merge(...$blocks)` then fails PHPStan only in the `Symfony 8.*` CI cell. `prependExtension()` merges through `mergedConfig()`, which skips non-array blocks (2026-11-29 UTC, 6886807).
+
+## PHPStan 2.4.0 breaks Rector 2.9.2 (2026-12-04 UTC)
+
+Rector 2.9.2 fails on every test file with PHPStan 2.4.0 (released 2026-12-04 09:27 UTC): `array_values(): Argument #1
+must be of type array, null given` in `PhpDocNodeResolver::resolveTypeAliasTags()`. This repository tracks no
+`composer-ci.lock`, so CI always installs the latest PHPStan; `composer-ci.json` declares `conflict: phpstan/phpstan >=2.4`
+until a Rector release supports 2.4. Drop the conflict then (`vendor/bin/rector process --dry-run` must run clean).

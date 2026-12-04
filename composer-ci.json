@@ -29,6 +29,7 @@
         "doctrine/orm": "^3.3",
         "friendsofphp/php-cs-fixer": "^3.76",
         "infection/infection": "^0.32",
+        "msstc4php/phpstan-rules": "^0.2",
         "msstc4php/vo-base-doctrine": "^1.1",
         "msstc4php/vo-documents-doctrine": "^1.0",
         "msstc4php/vo-finance-doctrine": "^1.0",
@@ -85,6 +86,7 @@
     "conflict": {
         "msstc4php/vo-base-doctrine-bridge": "*",
         "msstc4symfony/vo-base-bridge": "*",
+        "phpstan/phpstan": ">=2.4",
         "symfony/symfony": "*"
     },
     "extra": {
