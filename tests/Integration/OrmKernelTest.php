@@ -137,9 +137,9 @@ final class OrmKernelTest extends TestCase
         self::assertArrayHasKey(EmailAddressType::NAME, $registered);
         self::assertArrayNotHasKey('gs1_gtin', $registered);
         self::assertArrayNotHasKey('org_eu_vat_number', $registered);
-        self::assertArrayNotHasKey(ElectronicAddressType::NAME, $registered);
-        self::assertArrayNotHasKey(SolanaAddressType::NAME, $registered);
-        self::assertArrayNotHasKey(PostalCodeType::NAME, $registered);
+        self::assertArrayNotHasKey('einv_electronic_address', $registered);
+        self::assertArrayNotHasKey('crypto_solana_address', $registered);
+        self::assertArrayNotHasKey('postal_code', $registered);
 
         $kernel->shutdown();
     }
