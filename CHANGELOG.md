@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0 - 2026-12-05
+
+**Added:** `msstc4php/vo-einvoicing-doctrine` (type names `einv_*`), `msstc4php/vo-crypto-doctrine` (`crypto_*`) and
+`msstc4php/vo-postal-doctrine` (`postal_*`) join the domain Doctrine packages the bundle registers, suggested and
+switched off by `domain_types: false` like the others.
+
 ## 1.4.1 - 2026-12-01
 
 **Security:** a value object's exception message no longer reaches API clients. `ValueObjectNormalizer` marked it

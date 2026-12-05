@@ -35,13 +35,16 @@
         "symfony/validator": "^7.4|^8.0"
     },
     "suggest": {
-        "symfony/validator": "To validate raw input against value object rules via constraints.",
         "msstc4php/vo-base-doctrine": "To have the bundle register the Doctrine ORM/ODM types as well.",
+        "msstc4php/vo-crypto-doctrine": "To have the bundle register the crypto Doctrine types as well.",
         "msstc4php/vo-documents-doctrine": "To have the bundle register the identity-document Doctrine types as well.",
+        "msstc4php/vo-einvoicing-doctrine": "To have the bundle register the e-invoicing Doctrine types as well.",
         "msstc4php/vo-finance-doctrine": "To have the bundle register the finance Doctrine types as well.",
         "msstc4php/vo-gs1-doctrine": "To have the bundle register the GS1 Doctrine types as well.",
         "msstc4php/vo-identifiers-doctrine": "To have the bundle register the identifier Doctrine types as well.",
-        "msstc4php/vo-organisations-doctrine": "To have the bundle register the organisation Doctrine types as well."
+        "msstc4php/vo-organisations-doctrine": "To have the bundle register the organisation Doctrine types as well.",
+        "msstc4php/vo-postal-doctrine": "To have the bundle register the postal Doctrine types as well.",
+        "symfony/validator": "To validate raw input against value object rules via constraints."
     },
     "autoload": {
         "psr-4": {

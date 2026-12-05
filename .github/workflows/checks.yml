@@ -66,7 +66,8 @@ jobs:
           composer remove --dev --no-update --no-interaction
           msstc4php/vo-gs1-doctrine msstc4php/vo-identifiers-doctrine
           msstc4php/vo-documents-doctrine msstc4php/vo-finance-doctrine
-          msstc4php/vo-organisations-doctrine
+          msstc4php/vo-organisations-doctrine msstc4php/vo-einvoicing-doctrine
+          msstc4php/vo-crypto-doctrine msstc4php/vo-postal-doctrine
       - run: composer update --prefer-lowest --prefer-stable --prefer-dist --no-progress --no-interaction
       - run: composer show | grep -E "^msstc4php/vo-base(-doctrine)? "
       - run: vendor/bin/phpunit
