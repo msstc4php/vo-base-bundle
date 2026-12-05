@@ -7,9 +7,13 @@ namespace MSSTC4PHP\ValueObject\Bundle;
 use Closure;
 use Doctrine\DBAL\Types\Type;
 use LogicException;
+use MSSTC4PHP\ValueObject\Crypto\Doctrine\Odm\TypeRegistrar as CryptoOdmRegistrar;
+use MSSTC4PHP\ValueObject\Crypto\Doctrine\Orm\TypeRegistrar as CryptoOrmRegistrar;
 use MSSTC4PHP\ValueObject\Doctrine\Orm\TypeRegistrar;
 use MSSTC4PHP\ValueObject\Documents\Doctrine\Odm\TypeRegistrar as DocumentsOdmRegistrar;
 use MSSTC4PHP\ValueObject\Documents\Doctrine\Orm\TypeRegistrar as DocumentsOrmRegistrar;
+use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Odm\TypeRegistrar as EInvoicingOdmRegistrar;
+use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\TypeRegistrar as EInvoicingOrmRegistrar;
 use MSSTC4PHP\ValueObject\Financial\Doctrine\Odm\TypeRegistrar as FinancialOdmRegistrar;
 use MSSTC4PHP\ValueObject\Financial\Doctrine\Orm\TypeRegistrar as FinancialOrmRegistrar;
 use MSSTC4PHP\ValueObject\Gs1\Doctrine\Odm\TypeRegistrar as Gs1OdmRegistrar;
@@ -20,6 +24,8 @@ use MSSTC4PHP\ValueObject\Organisations\Doctrine\Odm\TypeRegistrar as Organisati
 use MSSTC4PHP\ValueObject\Organisations\Doctrine\Orm\TypeRegistrar as OrganisationsOrmRegistrar;
 use MSSTC4PHP\ValueObject\Payload\PayloadCodec;
 use MSSTC4PHP\ValueObject\Payload\ProvidesCodecs;
+use MSSTC4PHP\ValueObject\Postal\Doctrine\Odm\TypeRegistrar as PostalOdmRegistrar;
+use MSSTC4PHP\ValueObject\Postal\Doctrine\Orm\TypeRegistrar as PostalOrmRegistrar;
 use Override;
 use Symfony\Component\Config\Definition\Configurator\DefinitionConfigurator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -43,9 +49,9 @@ use Symfony\Component\Validator\Constraint;
  * at all, and tie the two release cycles together.
  *
  * The domain Doctrine packages (vo-gs1-doctrine, vo-identifiers-doctrine,
- * vo-documents-doctrine, vo-finance-doctrine, vo-organisations-doctrine) are
- * suggested the same way and pass the same gate, each on its own: whichever
- * are installed join the map.
+ * vo-documents-doctrine, vo-finance-doctrine, vo-organisations-doctrine, vo-einvoicing-doctrine,
+ * vo-crypto-doctrine, vo-postal-doctrine) are suggested the same way and pass
+ * the same gate, each on its own: whichever are installed join the map.
  *
  * Not final: a bundle is a framework extension point, and overriding the
  * availability lookups is how the "package not installed" paths get exercised
@@ -79,6 +85,9 @@ class Msstc4phpVoBaseBundle extends AbstractBundle
         DocumentsOrmRegistrar::class,
         FinancialOrmRegistrar::class,
         OrganisationsOrmRegistrar::class,
+        EInvoicingOrmRegistrar::class,
+        CryptoOrmRegistrar::class,
+        PostalOrmRegistrar::class,
     ];
 
     /** @var list<string> */
@@ -88,6 +97,9 @@ class Msstc4phpVoBaseBundle extends AbstractBundle
         DocumentsOdmRegistrar::class,
         FinancialOdmRegistrar::class,
         OrganisationsOdmRegistrar::class,
+        EInvoicingOdmRegistrar::class,
+        CryptoOdmRegistrar::class,
+        PostalOdmRegistrar::class,
     ];
 
     #[Override]
@@ -102,7 +114,7 @@ class Msstc4phpVoBaseBundle extends AbstractBundle
                     ->info('Register the ODM types. Null auto-detects; true fails if msstc4php/vo-base-doctrine or the doctrine_mongodb extension is missing.')
                 ->end()
                 ->booleanNode('domain_types')->defaultTrue()
-                    ->info('Add the types of the installed domain Doctrine packages (vo-gs1-doctrine, vo-identifiers-doctrine, vo-documents-doctrine, vo-finance-doctrine, vo-organisations-doctrine) to the orm and odm maps. False keeps only the vo-base-doctrine types.')
+                    ->info('Add the types of the installed domain Doctrine packages (vo-gs1-doctrine, vo-identifiers-doctrine, vo-documents-doctrine, vo-finance-doctrine, vo-organisations-doctrine, vo-einvoicing-doctrine, vo-crypto-doctrine, vo-postal-doctrine) to the orm and odm maps. False keeps only the vo-base-doctrine types.')
                 ->end()
                 ->booleanNode('validator')->defaultNull()
                     ->info('Register the ValidValueObject constraint validator. Null auto-detects.')

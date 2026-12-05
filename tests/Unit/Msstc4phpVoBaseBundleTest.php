@@ -22,11 +22,15 @@ use MSSTC4PHP\ValueObject\Bundle\Test\Unit\Fixtures\FirstClashingRegistrar;
 use MSSTC4PHP\ValueObject\Bundle\Test\Unit\Fixtures\RangeCodecs;
 use MSSTC4PHP\ValueObject\Bundle\Test\Unit\Fixtures\SecondClashingRegistrar;
 use MSSTC4PHP\ValueObject\Bundle\Test\Unit\Fixtures\StubExtension;
+use MSSTC4PHP\ValueObject\Crypto\Doctrine\Odm\TypeRegistrar as CryptoOdmRegistrar;
+use MSSTC4PHP\ValueObject\Crypto\Doctrine\Orm\TypeRegistrar as CryptoOrmRegistrar;
 use MSSTC4PHP\ValueObject\Doctrine\Odm\TypeRegistrar as OdmRegistrar;
 use MSSTC4PHP\ValueObject\Doctrine\Orm\EmailAddressType;
 use MSSTC4PHP\ValueObject\Doctrine\Orm\TypeRegistrar as OrmRegistrar;
 use MSSTC4PHP\ValueObject\Documents\Doctrine\Odm\TypeRegistrar as DocumentsOdmRegistrar;
 use MSSTC4PHP\ValueObject\Documents\Doctrine\Orm\TypeRegistrar as DocumentsOrmRegistrar;
+use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Odm\TypeRegistrar as EInvoicingOdmRegistrar;
+use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\TypeRegistrar as EInvoicingOrmRegistrar;
 use MSSTC4PHP\ValueObject\Financial\Doctrine\Odm\TypeRegistrar as FinancialOdmRegistrar;
 use MSSTC4PHP\ValueObject\Financial\Doctrine\Orm\TypeRegistrar as FinancialOrmRegistrar;
 use MSSTC4PHP\ValueObject\Gs1\Doctrine\Odm\TypeRegistrar as Gs1OdmRegistrar;
@@ -35,6 +39,8 @@ use MSSTC4PHP\ValueObject\Identifiers\Doctrine\Odm\TypeRegistrar as IdentifiersO
 use MSSTC4PHP\ValueObject\Identifiers\Doctrine\Orm\TypeRegistrar as IdentifiersOrmRegistrar;
 use MSSTC4PHP\ValueObject\Organisations\Doctrine\Odm\TypeRegistrar as OrganisationsOdmRegistrar;
 use MSSTC4PHP\ValueObject\Organisations\Doctrine\Orm\TypeRegistrar as OrganisationsOrmRegistrar;
+use MSSTC4PHP\ValueObject\Postal\Doctrine\Odm\TypeRegistrar as PostalOdmRegistrar;
+use MSSTC4PHP\ValueObject\Postal\Doctrine\Orm\TypeRegistrar as PostalOrmRegistrar;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use stdClass;
@@ -50,6 +56,9 @@ final class Msstc4phpVoBaseBundleTest extends TestCase
         DocumentsOrmRegistrar::class,
         FinancialOrmRegistrar::class,
         OrganisationsOrmRegistrar::class,
+        EInvoicingOrmRegistrar::class,
+        CryptoOrmRegistrar::class,
+        PostalOrmRegistrar::class,
     ];
 
     private const array DOMAIN_ODM_REGISTRARS = [
@@ -58,6 +67,9 @@ final class Msstc4phpVoBaseBundleTest extends TestCase
         DocumentsOdmRegistrar::class,
         FinancialOdmRegistrar::class,
         OrganisationsOdmRegistrar::class,
+        EInvoicingOdmRegistrar::class,
+        CryptoOdmRegistrar::class,
+        PostalOdmRegistrar::class,
     ];
 
     public function testExtensionAliasIsDerivedFromTheBundleName(): void

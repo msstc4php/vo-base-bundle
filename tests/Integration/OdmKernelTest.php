@@ -8,10 +8,13 @@ use Doctrine\Bundle\MongoDBBundle\DoctrineMongoDBBundle;
 use Doctrine\ODM\MongoDB\Types\Type;
 use MSSTC4PHP\ValueObject\Bundle\Test\Integration\Fixture\ApplicationOdmGtinType;
 use MSSTC4PHP\ValueObject\Bundle\Test\Integration\Kernel\IntegrationKernel;
+use MSSTC4PHP\ValueObject\Crypto\Doctrine\Odm\SolanaAddressType;
 use MSSTC4PHP\ValueObject\Doctrine\Odm\EmailAddressType;
+use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Odm\ElectronicAddressType;
 use MSSTC4PHP\ValueObject\Gs1\Doctrine\Odm\GtinType;
 use MSSTC4PHP\ValueObject\Identity\EmailAddress;
 use MSSTC4PHP\ValueObject\Organisations\Doctrine\Odm\EuVatNumberType;
+use MSSTC4PHP\ValueObject\Postal\Doctrine\Odm\PostalCodeType;
 use Override;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\RequiresMethod;
@@ -107,6 +110,25 @@ final class OdmKernelTest extends TestCase
         $kernel->boot();
 
         self::assertInstanceOf(EuVatNumberType::class, Type::getType(EuVatNumberType::NAME));
+
+        $kernel->shutdown();
+    }
+
+    #[RequiresMethod(ElectronicAddressType::class, 'convertToPHPValue')]
+    #[RequiresMethod(SolanaAddressType::class, 'convertToPHPValue')]
+    #[RequiresMethod(PostalCodeType::class, 'convertToPHPValue')]
+    public function testEInvoicingCryptoAndPostalTypesAreRegisteredToo(): void
+    {
+        $kernel = new IntegrationKernel(
+            [new DoctrineMongoDBBundle()],
+            ['doctrine_mongodb' => self::ODM_CONFIG],
+            'odm-three-bridges',
+        );
+        $kernel->boot();
+
+        self::assertInstanceOf(ElectronicAddressType::class, Type::getType(ElectronicAddressType::NAME));
+        self::assertInstanceOf(SolanaAddressType::class, Type::getType(SolanaAddressType::NAME));
+        self::assertInstanceOf(PostalCodeType::class, Type::getType(PostalCodeType::NAME));
 
         $kernel->shutdown();
     }
