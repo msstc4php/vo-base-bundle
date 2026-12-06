@@ -92,7 +92,6 @@
     "conflict": {
         "msstc4php/vo-base-doctrine-bridge": "*",
         "msstc4symfony/vo-base-bridge": "*",
-        "phpstan/phpstan": ">=2.4",
         "symfony/symfony": "*"
     },
     "extra": {
