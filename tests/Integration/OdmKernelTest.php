@@ -15,6 +15,7 @@ use MSSTC4PHP\ValueObject\Gs1\Doctrine\Odm\GtinType;
 use MSSTC4PHP\ValueObject\Identity\EmailAddress;
 use MSSTC4PHP\ValueObject\Organisations\Doctrine\Odm\EuVatNumberType;
 use MSSTC4PHP\ValueObject\Postal\Doctrine\Odm\PostalCodeType;
+use MSSTC4PHP\ValueObject\Software\Doctrine\Odm\PackageUrlType;
 use Override;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\RequiresMethod;
@@ -129,6 +130,21 @@ final class OdmKernelTest extends TestCase
         self::assertInstanceOf(ElectronicAddressType::class, Type::getType(ElectronicAddressType::NAME));
         self::assertInstanceOf(SolanaAddressType::class, Type::getType(SolanaAddressType::NAME));
         self::assertInstanceOf(PostalCodeType::class, Type::getType(PostalCodeType::NAME));
+
+        $kernel->shutdown();
+    }
+
+    #[RequiresMethod(PackageUrlType::class, 'convertToPHPValue')]
+    public function testSoftwareTypesAreRegisteredToo(): void
+    {
+        $kernel = new IntegrationKernel(
+            [new DoctrineMongoDBBundle()],
+            ['doctrine_mongodb' => self::ODM_CONFIG],
+            'odm-software',
+        );
+        $kernel->boot();
+
+        self::assertInstanceOf(PackageUrlType::class, Type::getType(PackageUrlType::NAME));
 
         $kernel->shutdown();
     }

@@ -40,6 +40,8 @@ use MSSTC4PHP\ValueObject\Organisations\Doctrine\Odm\TypeRegistrar as Organisati
 use MSSTC4PHP\ValueObject\Organisations\Doctrine\Orm\TypeRegistrar as OrganisationsOrmRegistrar;
 use MSSTC4PHP\ValueObject\Postal\Doctrine\Odm\TypeRegistrar as PostalOdmRegistrar;
 use MSSTC4PHP\ValueObject\Postal\Doctrine\Orm\TypeRegistrar as PostalOrmRegistrar;
+use MSSTC4PHP\ValueObject\Software\Doctrine\Odm\TypeRegistrar as SoftwareOdmRegistrar;
+use MSSTC4PHP\ValueObject\Software\Doctrine\Orm\TypeRegistrar as SoftwareOrmRegistrar;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -57,6 +59,7 @@ final class Msstc4phpVoBaseBundleTest extends TestCase
         EInvoicingOrmRegistrar::class,
         CryptoOrmRegistrar::class,
         PostalOrmRegistrar::class,
+        SoftwareOrmRegistrar::class,
     ];
 
     private const array DOMAIN_ODM_REGISTRARS = [
@@ -68,6 +71,7 @@ final class Msstc4phpVoBaseBundleTest extends TestCase
         EInvoicingOdmRegistrar::class,
         CryptoOdmRegistrar::class,
         PostalOdmRegistrar::class,
+        SoftwareOdmRegistrar::class,
     ];
 
     public function testExtensionAliasIsDerivedFromTheBundleName(): void

@@ -39,6 +39,7 @@
         "msstc4php/vo-identifiers-doctrine": "^1.0",
         "msstc4php/vo-organisations-doctrine": "^0.1",
         "msstc4php/vo-postal-doctrine": "^0.1",
+        "msstc4php/vo-software-doctrine": "^0.1",
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan": "^2.1",
         "phpstan/phpstan-phpunit": "^2.0",
@@ -64,6 +65,7 @@
         "msstc4php/vo-identifiers-doctrine": "To have the bundle register the identifier Doctrine types as well.",
         "msstc4php/vo-organisations-doctrine": "To have the bundle register the organisation Doctrine types as well.",
         "msstc4php/vo-postal-doctrine": "To have the bundle register the postal Doctrine types as well.",
+        "msstc4php/vo-software-doctrine": "To have the bundle register the software identifier Doctrine types as well.",
         "symfony/validator": "To validate raw input against value object rules via constraints."
     },
     "autoload": {

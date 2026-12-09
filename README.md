@@ -61,6 +61,7 @@ these packages that is installed:
 | `msstc4php/vo-einvoicing-doctrine` | `einv_*` |
 | `msstc4php/vo-crypto-doctrine` | `crypto_*` |
 | `msstc4php/vo-postal-doctrine` | `postal_*` |
+| `msstc4php/vo-software-doctrine` | `sw_*` |
 
 The bundle only suggests them: install the ones you need, and nothing else is needed.
 For example, for the GS1 and identifier types:
@@ -75,8 +76,8 @@ prefixes); if it were, the vo-base-doctrine type and then the earlier package in
 
 Every listed DBAL type is created on the first connection of each PHP process (DoctrineBundle registers the whole map;
 ODM stores only class names). The gs1, identifiers, documents and finance packages together add about 300 types (the
-organisations package 22 more, the e-invoicing, crypto and postal
-packages 35 more): measured on PHP 8.4 CLI, those 300 cost about 5 ms and 1.6 MB more per process than the
+organisations package 22 more, the e-invoicing, crypto, postal
+and software packages 45 more): measured on PHP 8.4 CLI, those 300 cost about 5 ms and 1.6 MB more per process than the
 40 vo-base-doctrine types alone (6 ms against 1 ms with opcache). If you use only a few domain types, `domain_types:
 false` keeps only the vo-base-doctrine types and you map those few yourself.
 
