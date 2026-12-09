@@ -18,6 +18,7 @@ use MSSTC4PHP\ValueObject\Gs1\Key\Gtin;
 use MSSTC4PHP\ValueObject\Identity\EmailAddress;
 use MSSTC4PHP\ValueObject\Organisations\Doctrine\Orm\EuVatNumberType;
 use MSSTC4PHP\ValueObject\Postal\Doctrine\Orm\PostalCodeType;
+use MSSTC4PHP\ValueObject\Software\Doctrine\Orm\PackageUrlType;
 use Override;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\RequiresMethod;
@@ -123,6 +124,17 @@ final class OrmKernelTest extends TestCase
         $kernel->shutdown();
     }
 
+    #[RequiresMethod(PackageUrlType::class, 'convertToPHPValue')]
+    public function testSoftwareTypesAreRegisteredToo(): void
+    {
+        $kernel = new IntegrationKernel([new DoctrineBundle()], ['doctrine' => self::DBAL_CONFIG], 'orm-software');
+        $kernel->boot();
+
+        self::assertInstanceOf(PackageUrlType::class, Type::getType(PackageUrlType::NAME));
+
+        $kernel->shutdown();
+    }
+
     public function testDomainTypesSwitchedOffKeepTheBaseTypes(): void
     {
         $kernel = new IntegrationKernel(
@@ -140,6 +152,7 @@ final class OrmKernelTest extends TestCase
         self::assertArrayNotHasKey('einv_electronic_address', $registered);
         self::assertArrayNotHasKey('crypto_solana_address', $registered);
         self::assertArrayNotHasKey('postal_code', $registered);
+        self::assertArrayNotHasKey('sw_package_url', $registered);
 
         $kernel->shutdown();
     }
