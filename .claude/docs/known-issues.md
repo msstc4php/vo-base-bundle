@@ -159,3 +159,9 @@ ODM tests are unaffected.
 
 Both were tagged on 2026-12-09 UTC without dating the section. Main dated it `1.6.0 - 2026-12-09` with the 1.7.0 work;
 date the section in the release commit before tagging.
+
+## `.gitignore` is a bundle-standard template file
+
+verify-standard compares it byte for byte with the template, so a local entry (for example `/composer-ci.lock`, which
+`COMPOSER=composer-ci.json composer update` leaves behind) fails the Standard compliance job. Stage files by name
+instead; run verify-standard after every edit of a template file (2026-12-16 UTC).
