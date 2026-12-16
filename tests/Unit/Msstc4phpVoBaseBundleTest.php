@@ -24,6 +24,8 @@ use MSSTC4PHP\ValueObject\Bundle\Test\Unit\Fixtures\SecondClashingRegistrar;
 use MSSTC4PHP\ValueObject\Bundle\Test\Unit\Fixtures\StubExtension;
 use MSSTC4PHP\ValueObject\Crypto\Doctrine\Odm\TypeRegistrar as CryptoOdmRegistrar;
 use MSSTC4PHP\ValueObject\Crypto\Doctrine\Orm\TypeRegistrar as CryptoOrmRegistrar;
+use MSSTC4PHP\ValueObject\Customs\Doctrine\Odm\TypeRegistrar as CustomsOdmRegistrar;
+use MSSTC4PHP\ValueObject\Customs\Doctrine\Orm\TypeRegistrar as CustomsOrmRegistrar;
 use MSSTC4PHP\ValueObject\Doctrine\Odm\TypeRegistrar as OdmRegistrar;
 use MSSTC4PHP\ValueObject\Doctrine\Orm\EmailAddressType;
 use MSSTC4PHP\ValueObject\Doctrine\Orm\TypeRegistrar as OrmRegistrar;
@@ -62,6 +64,7 @@ final class Msstc4phpVoBaseBundleTest extends TestCase
         CryptoOrmRegistrar::class,
         PostalOrmRegistrar::class,
         SoftwareOrmRegistrar::class,
+        CustomsOrmRegistrar::class,
     ];
 
     private const array DOMAIN_ODM_REGISTRARS = [
@@ -74,6 +77,7 @@ final class Msstc4phpVoBaseBundleTest extends TestCase
         CryptoOdmRegistrar::class,
         PostalOdmRegistrar::class,
         SoftwareOdmRegistrar::class,
+        CustomsOdmRegistrar::class,
     ];
 
     public function testExtensionAliasIsDerivedFromTheBundleName(): void

@@ -9,6 +9,7 @@ use Doctrine\ODM\MongoDB\Types\Type;
 use MSSTC4PHP\ValueObject\Bundle\Test\Integration\Fixture\ApplicationOdmGtinType;
 use MSSTC4PHP\ValueObject\Bundle\Test\Integration\Kernel\IntegrationKernel;
 use MSSTC4PHP\ValueObject\Crypto\Doctrine\Odm\SolanaAddressType;
+use MSSTC4PHP\ValueObject\Customs\Doctrine\Odm\EoriType;
 use MSSTC4PHP\ValueObject\Doctrine\Odm\EmailAddressType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Odm\ElectronicAddressType;
 use MSSTC4PHP\ValueObject\Gs1\Doctrine\Odm\GtinType;
@@ -145,6 +146,21 @@ final class OdmKernelTest extends TestCase
         $kernel->boot();
 
         self::assertInstanceOf(PackageUrlType::class, Type::getType(PackageUrlType::NAME));
+
+        $kernel->shutdown();
+    }
+
+    #[RequiresMethod(EoriType::class, 'convertToPHPValue')]
+    public function testCustomsTypesAreRegisteredToo(): void
+    {
+        $kernel = new IntegrationKernel(
+            [new DoctrineMongoDBBundle()],
+            ['doctrine_mongodb' => self::ODM_CONFIG],
+            'odm-customs',
+        );
+        $kernel->boot();
+
+        self::assertInstanceOf(EoriType::class, Type::getType(EoriType::NAME));
 
         $kernel->shutdown();
     }

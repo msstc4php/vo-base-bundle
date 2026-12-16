@@ -31,6 +31,7 @@
         "infection/infection": "^0.32",
         "msstc4php/vo-base-doctrine": "^1.1",
         "msstc4php/vo-crypto-doctrine": "^0.1",
+        "msstc4php/vo-customs-doctrine": "^0.1",
         "msstc4php/vo-documents-doctrine": "^1.0",
         "msstc4php/vo-einvoicing-doctrine": "^0.1",
         "msstc4php/vo-finance-doctrine": "^1.0",
@@ -57,6 +58,7 @@
     "suggest": {
         "msstc4php/vo-base-doctrine": "To have the bundle register the Doctrine ORM/ODM types as well.",
         "msstc4php/vo-crypto-doctrine": "To have the bundle register the crypto Doctrine types as well.",
+        "msstc4php/vo-customs-doctrine": "To have the bundle register the customs Doctrine types as well.",
         "msstc4php/vo-documents-doctrine": "To have the bundle register the identity-document Doctrine types as well.",
         "msstc4php/vo-einvoicing-doctrine": "To have the bundle register the e-invoicing Doctrine types as well.",
         "msstc4php/vo-finance-doctrine": "To have the bundle register the finance Doctrine types as well.",
