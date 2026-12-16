@@ -11,6 +11,7 @@ use MSSTC4PHP\ValueObject\Bundle\Framework\Validator\AssertEmailAddress;
 use MSSTC4PHP\ValueObject\Bundle\Test\Integration\Fixture\ApplicationGtinType;
 use MSSTC4PHP\ValueObject\Bundle\Test\Integration\Kernel\IntegrationKernel;
 use MSSTC4PHP\ValueObject\Crypto\Doctrine\Orm\SolanaAddressType;
+use MSSTC4PHP\ValueObject\Customs\Doctrine\Orm\EoriType;
 use MSSTC4PHP\ValueObject\Doctrine\Orm\EmailAddressType;
 use MSSTC4PHP\ValueObject\EInvoicing\Doctrine\Orm\ElectronicAddressType;
 use MSSTC4PHP\ValueObject\Gs1\Doctrine\Orm\GtinType;
@@ -90,8 +91,7 @@ final class OrmKernelTest extends TestCase
         $kernel = new IntegrationKernel([new DoctrineBundle()], ['doctrine' => $config], 'orm-app-type');
         $kernel->boot();
 
-        $registered = $kernel->getContainer()->getParameter('doctrine.dbal.connection_factory.types');
-        self::assertIsArray($registered);
+        $registered = self::typeMap($kernel);
         self::assertSame(['class' => ApplicationGtinType::class], $registered[GtinType::NAME] ?? null);
         self::assertArrayHasKey(EmailAddressType::NAME, $registered);
 
@@ -104,7 +104,7 @@ final class OrmKernelTest extends TestCase
         $kernel = new IntegrationKernel([new DoctrineBundle()], ['doctrine' => self::DBAL_CONFIG], 'orm-organisations');
         $kernel->boot();
 
-        self::assertInstanceOf(EuVatNumberType::class, Type::getType(EuVatNumberType::NAME));
+        self::assertTypeIsInTheMap($kernel, EuVatNumberType::NAME, EuVatNumberType::class);
 
         $kernel->shutdown();
     }
@@ -117,9 +117,9 @@ final class OrmKernelTest extends TestCase
         $kernel = new IntegrationKernel([new DoctrineBundle()], ['doctrine' => self::DBAL_CONFIG], 'orm-three-bridges');
         $kernel->boot();
 
-        self::assertInstanceOf(ElectronicAddressType::class, Type::getType(ElectronicAddressType::NAME));
-        self::assertInstanceOf(SolanaAddressType::class, Type::getType(SolanaAddressType::NAME));
-        self::assertInstanceOf(PostalCodeType::class, Type::getType(PostalCodeType::NAME));
+        self::assertTypeIsInTheMap($kernel, ElectronicAddressType::NAME, ElectronicAddressType::class);
+        self::assertTypeIsInTheMap($kernel, SolanaAddressType::NAME, SolanaAddressType::class);
+        self::assertTypeIsInTheMap($kernel, PostalCodeType::NAME, PostalCodeType::class);
 
         $kernel->shutdown();
     }
@@ -130,7 +130,18 @@ final class OrmKernelTest extends TestCase
         $kernel = new IntegrationKernel([new DoctrineBundle()], ['doctrine' => self::DBAL_CONFIG], 'orm-software');
         $kernel->boot();
 
-        self::assertInstanceOf(PackageUrlType::class, Type::getType(PackageUrlType::NAME));
+        self::assertTypeIsInTheMap($kernel, PackageUrlType::NAME, PackageUrlType::class);
+
+        $kernel->shutdown();
+    }
+
+    #[RequiresMethod(EoriType::class, 'convertToPHPValue')]
+    public function testCustomsTypesAreRegisteredToo(): void
+    {
+        $kernel = new IntegrationKernel([new DoctrineBundle()], ['doctrine' => self::DBAL_CONFIG], 'orm-customs');
+        $kernel->boot();
+
+        self::assertTypeIsInTheMap($kernel, EoriType::NAME, EoriType::class);
 
         $kernel->shutdown();
     }
@@ -144,8 +155,7 @@ final class OrmKernelTest extends TestCase
         );
         $kernel->boot();
 
-        $registered = $kernel->getContainer()->getParameter('doctrine.dbal.connection_factory.types');
-        self::assertIsArray($registered);
+        $registered = self::typeMap($kernel);
         self::assertArrayHasKey(EmailAddressType::NAME, $registered);
         self::assertArrayNotHasKey('gs1_gtin', $registered);
         self::assertArrayNotHasKey('org_eu_vat_number', $registered);
@@ -153,6 +163,7 @@ final class OrmKernelTest extends TestCase
         self::assertArrayNotHasKey('crypto_solana_address', $registered);
         self::assertArrayNotHasKey('postal_code', $registered);
         self::assertArrayNotHasKey('sw_package_url', $registered);
+        self::assertArrayNotHasKey('customs_eori', $registered);
 
         $kernel->shutdown();
     }
@@ -182,8 +193,7 @@ final class OrmKernelTest extends TestCase
         );
         $kernel->boot();
 
-        $registered = $kernel->getContainer()->getParameter('doctrine.dbal.connection_factory.types');
-        self::assertIsArray($registered);
+        $registered = self::typeMap($kernel);
         self::assertArrayNotHasKey(EmailAddressType::NAME, $registered);
 
         $kernel->shutdown();
@@ -212,6 +222,27 @@ final class OrmKernelTest extends TestCase
         self::assertInstanceOf(ContainerInterface::class, $container);
 
         return $container;
+    }
+
+    /**
+     * Reads the map DoctrineBundle hands to the connection factory, not the global DBAL registry: any earlier test that
+     * built a connection has already filled that registry with every installed type.
+     *
+     * @param non-empty-string $name
+     * @param class-string<Type> $class
+     */
+    private static function assertTypeIsInTheMap(IntegrationKernel $kernel, string $name, string $class): void
+    {
+        self::assertSame(['class' => $class], self::typeMap($kernel)[$name] ?? null);
+    }
+
+    /** @return array<array-key, mixed> */
+    private static function typeMap(IntegrationKernel $kernel): array
+    {
+        $registered = $kernel->getContainer()->getParameter('doctrine.dbal.connection_factory.types');
+        self::assertIsArray($registered);
+
+        return $registered;
     }
 
     private function connection(IntegrationKernel $kernel): Connection

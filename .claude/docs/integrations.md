@@ -8,7 +8,7 @@ One line in `bundles.php`. Extension alias: `msstc4php_vo_base`.
 msstc4php_vo_base:
     orm: ~        # null auto-detects; false suppresses; true demands
     odm: ~
-    domain_types: true  # adds the installed vo-{gs1,identifiers,documents,finance}-doctrine types (since 1.3.0 / 2.2.0)
+    domain_types: true  # adds the installed domain vo-*-doctrine types (since 1.3.0 / 2.2.0)
     validator: ~
     serializer: ~
     value_resolver: ~  # its dependency (symfony/http-kernel) is required, so null means on
@@ -39,6 +39,14 @@ keeps vo-base-doctrine, then the earlier registrar (there are none: prefixes `vo
 `doctrine.dbal.types` / `doctrine_mongodb.types` entry of the same name wins (later config block), proven in
 `OrmKernelTest`/`OdmKernelTest`. Tests fake an absent package by overriding `domainOrmRegistrars()` /
 `domainOdmRegistrars()` with a non-existent FQCN (`BundleWithoutDomainPackages`).
+
+Registered domain bridges, in map order: gs1 (`gs1_`), identifiers (`id_`), documents (`vod_`), finance (`fin_`),
+organisations (`org_`, 1.4.0 / 2.3.0), einvoicing (`einv_`), crypto (`crypto_`), postal (`postal_`; 1.5.0 / 2.4.0),
+software (`sw_`, 1.6.0 / 2.5.0), customs (`customs_`, 1.7.0 / 2.6.0). Adding one touches the two registrar lists, the
+class doc and `domain_types` info(), README table and type count, composer suggest (+ composer-ci require-dev, sorted),
+the `lowest-without-domain-packages` remove list, the unit lists, one ORM and one ODM kernel test, and the
+`domain_types: false` assertion. ORM bridge tests check the `doctrine.dbal.connection_factory.types` parameter via
+`assertTypeIsInTheMap()`, never `Type::getType()` alone (see known-issues).
 
 Review fixes (2026-11-24 UTC): prependTypes() takes a closure and builds the map only when the flag is not `false` and
 the extension exists (or `true` demands it, for the error reason): reading a map autoloads every type class. The base

@@ -145,3 +145,17 @@ Rector 2.9.2 failed on every test file with PHPStan 2.4.0: `array_values(): Argu
 given` in `PhpDocNodeResolver::resolveTypeAliasTags()`. This repository tracks no `composer-ci.lock`, so CI always installs
 the latest tools; a temporary `conflict: phpstan/phpstan >=2.4` held it back until Rector 2.9.3 (2026-12-04 16:51 UTC),
 which supports 2.4. If a new PHPStan minor breaks Rector again, the same conflict is the quick fix.
+
+## ORM kernel tests passed only by test order (fixed 2026-12-16 UTC)
+
+The global DBAL `Type` registry fills when a connection is built, from the whole map of the kernel that built it, and
+stays filled for the rest of the process. The organisations, three-bridges and software ORM tests asserted
+`Type::getType()` without a connection of their own: they passed only because an earlier test had built one, and would
+still pass with their registrar removed. They now read the container parameter `doctrine.dbal.connection_factory.types`
+(`assertTypeIsInTheMap()`); removing a registrar now fails its test in the full run. ODM types register at boot, so the
+ODM tests are unaffected.
+
+## v1.6.0 / v2.5.0 tagged with an "Unreleased" CHANGELOG heading
+
+Both were tagged on 2026-12-09 UTC without dating the section. Main dated it `1.6.0 - 2026-12-09` with the 1.7.0 work;
+date the section in the release commit before tagging.

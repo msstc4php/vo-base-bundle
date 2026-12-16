@@ -9,6 +9,8 @@ use Doctrine\DBAL\Types\Type;
 use LogicException;
 use MSSTC4PHP\ValueObject\Crypto\Doctrine\Odm\TypeRegistrar as CryptoOdmRegistrar;
 use MSSTC4PHP\ValueObject\Crypto\Doctrine\Orm\TypeRegistrar as CryptoOrmRegistrar;
+use MSSTC4PHP\ValueObject\Customs\Doctrine\Odm\TypeRegistrar as CustomsOdmRegistrar;
+use MSSTC4PHP\ValueObject\Customs\Doctrine\Orm\TypeRegistrar as CustomsOrmRegistrar;
 use MSSTC4PHP\ValueObject\Doctrine\Orm\TypeRegistrar;
 use MSSTC4PHP\ValueObject\Documents\Doctrine\Odm\TypeRegistrar as DocumentsOdmRegistrar;
 use MSSTC4PHP\ValueObject\Documents\Doctrine\Orm\TypeRegistrar as DocumentsOrmRegistrar;
@@ -51,7 +53,7 @@ use Symfony\Component\Validator\Constraint;
  *
  * The domain Doctrine packages (vo-gs1-doctrine, vo-identifiers-doctrine,
  * vo-documents-doctrine, vo-finance-doctrine, vo-organisations-doctrine, vo-einvoicing-doctrine,
- * vo-crypto-doctrine, vo-postal-doctrine, vo-software-doctrine) are suggested the same way and pass
+ * vo-crypto-doctrine, vo-postal-doctrine, vo-software-doctrine, vo-customs-doctrine) are suggested the same way and pass
  * the same gate, each on its own: whichever are installed join the map.
  *
  * Not final: a bundle is a framework extension point, and overriding the
@@ -90,6 +92,7 @@ class Msstc4phpVoBaseBundle extends AbstractBundle
         CryptoOrmRegistrar::class,
         PostalOrmRegistrar::class,
         SoftwareOrmRegistrar::class,
+        CustomsOrmRegistrar::class,
     ];
 
     /** @var list<string> */
@@ -103,6 +106,7 @@ class Msstc4phpVoBaseBundle extends AbstractBundle
         CryptoOdmRegistrar::class,
         PostalOdmRegistrar::class,
         SoftwareOdmRegistrar::class,
+        CustomsOdmRegistrar::class,
     ];
 
     #[Override]
@@ -117,7 +121,7 @@ class Msstc4phpVoBaseBundle extends AbstractBundle
                     ->info('Register the ODM types. Null auto-detects; true fails if msstc4php/vo-base-doctrine or the doctrine_mongodb extension is missing.')
                 ->end()
                 ->booleanNode('domain_types')->defaultTrue()
-                    ->info('Add the types of the installed domain Doctrine packages (vo-gs1-doctrine, vo-identifiers-doctrine, vo-documents-doctrine, vo-finance-doctrine, vo-organisations-doctrine, vo-einvoicing-doctrine, vo-crypto-doctrine, vo-postal-doctrine, vo-software-doctrine) to the orm and odm maps. False keeps only the vo-base-doctrine types.')
+                    ->info('Add the types of the installed domain Doctrine packages (vo-gs1-doctrine, vo-identifiers-doctrine, vo-documents-doctrine, vo-finance-doctrine, vo-organisations-doctrine, vo-einvoicing-doctrine, vo-crypto-doctrine, vo-postal-doctrine, vo-software-doctrine, vo-customs-doctrine) to the orm and odm maps. False keeps only the vo-base-doctrine types.')
                 ->end()
                 ->booleanNode('validator')->defaultNull()
                     ->info('Register the ValidValueObject constraint validator. Null auto-detects.')
