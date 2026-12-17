@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.7.0 - 2026-12-17
 
 **Added:** `msstc4php/vo-customs-doctrine` joins the domain Doctrine packages the bundle registers (type names
 `customs_*`), suggested and switched off by `domain_types: false` like the others.
