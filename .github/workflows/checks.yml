@@ -37,7 +37,7 @@ jobs:
     name: Bundle works with no Doctrine installed at all
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
@@ -55,7 +55,7 @@ jobs:
     env:
       COMPOSER: composer-ci.json
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
